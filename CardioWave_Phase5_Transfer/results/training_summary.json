@@ -1,0 +1,14 @@
+{
+  "scalograms": {
+    "best_epoch": 5,
+    "best_val_loss": 0.40874762449945723,
+    "seconds": 37.0,
+    "checkpoint": "/content/drive/MyDrive/ECG_RESEARCH/ptb-xl_pilot/outputs/patient_disjoint_training/scalograms_best.pt"
+  },
+  "phasograms": {
+    "best_epoch": 6,
+    "best_val_loss": 0.33257820845714636,
+    "seconds": 36.4,
+    "checkpoint": "/content/drive/MyDrive/ECG_RESEARCH/ptb-xl_pilot/outputs/patient_disjoint_training/phasograms_best.pt"
+  }
+}

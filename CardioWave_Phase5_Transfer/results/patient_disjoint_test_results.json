@@ -1,0 +1,42 @@
+{
+  "scalograms": {
+    "modality": "scalograms",
+    "best_epoch_selected_on_validation": 5,
+    "test_bce_loss": 0.45505652797054236,
+    "macro_roc_auc": 0.7018448294560434,
+    "micro_roc_auc": 0.8068880688806889,
+    "macro_f1_threshold_0.5": 0.20666666666666664,
+    "micro_f1_threshold_0.5": 0.5255474452554745,
+    "macro_precision_threshold_0.5": 0.2291925465838509,
+    "macro_recall_threshold_0.5": 0.19615384615384618,
+    "threshold": 0.5,
+    "test_records": 71,
+    "classes": [
+      "CD",
+      "HYP",
+      "MI",
+      "NORM",
+      "STTC"
+    ]
+  },
+  "phasograms": {
+    "modality": "phasograms",
+    "best_epoch_selected_on_validation": 6,
+    "test_bce_loss": 0.43601244205320383,
+    "macro_roc_auc": 0.8062600568815895,
+    "micro_roc_auc": 0.8649182920400633,
+    "macro_f1_threshold_0.5": 0.30171052631578943,
+    "micro_f1_threshold_0.5": 0.6493506493506493,
+    "macro_precision_threshold_0.5": 0.26873065015479874,
+    "macro_recall_threshold_0.5": 0.3465034965034965,
+    "threshold": 0.5,
+    "test_records": 71,
+    "classes": [
+      "CD",
+      "HYP",
+      "MI",
+      "NORM",
+      "STTC"
+    ]
+  }
+}

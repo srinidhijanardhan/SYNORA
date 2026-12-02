@@ -1,0 +1,148 @@
+{
+  "tests_run": 123,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "overall_stmt_coverage_pct": 96.51,
+  "total_executable_stmts": 887,
+  "total_covered_stmts": 856,
+  "modules": {
+    "app/api/deps.py": {
+      "executable_stmts": 13,
+      "covered_stmts": 10,
+      "coverage_pct": 76.92,
+      "uncovered_lines": [
+        19,
+        27,
+        28
+      ]
+    },
+    "app/api/health.py": {
+      "executable_stmts": 10,
+      "covered_stmts": 10,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/api/history.py": {
+      "executable_stmts": 48,
+      "covered_stmts": 48,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/api/metrics.py": {
+      "executable_stmts": 66,
+      "covered_stmts": 64,
+      "coverage_pct": 96.97,
+      "uncovered_lines": [
+        23,
+        32
+      ]
+    },
+    "app/api/model_info.py": {
+      "executable_stmts": 9,
+      "covered_stmts": 9,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/api/predict.py": {
+      "executable_stmts": 33,
+      "covered_stmts": 32,
+      "coverage_pct": 96.97,
+      "uncovered_lines": [
+        51
+      ]
+    },
+    "app/api/reports.py": {
+      "executable_stmts": 22,
+      "covered_stmts": 22,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/db/database.py": {
+      "executable_stmts": 27,
+      "covered_stmts": 26,
+      "coverage_pct": 96.3,
+      "uncovered_lines": [
+        18
+      ]
+    },
+    "app/db/models.py": {
+      "executable_stmts": 20,
+      "covered_stmts": 20,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/inference/model_loader.py": {
+      "executable_stmts": 73,
+      "covered_stmts": 70,
+      "coverage_pct": 95.89,
+      "uncovered_lines": [
+        33,
+        106,
+        161
+      ]
+    },
+    "app/inference/predictor.py": {
+      "executable_stmts": 113,
+      "covered_stmts": 112,
+      "coverage_pct": 99.12,
+      "uncovered_lines": [
+        35
+      ]
+    },
+    "app/inference/preprocessor.py": {
+      "executable_stmts": 153,
+      "covered_stmts": 138,
+      "coverage_pct": 90.2,
+      "uncovered_lines": [
+        58,
+        64,
+        112,
+        119,
+        141,
+        246,
+        248,
+        252,
+        255,
+        263,
+        276,
+        278,
+        305,
+        308,
+        339
+      ]
+    },
+    "app/main.py": {
+      "executable_stmts": 25,
+      "covered_stmts": 24,
+      "coverage_pct": 96.0,
+      "uncovered_lines": [
+        64
+      ]
+    },
+    "app/schemas/api_schemas.py": {
+      "executable_stmts": 59,
+      "covered_stmts": 59,
+      "coverage_pct": 100.0,
+      "uncovered_lines": []
+    },
+    "app/utils/csv_validator.py": {
+      "executable_stmts": 92,
+      "covered_stmts": 91,
+      "coverage_pct": 98.91,
+      "uncovered_lines": [
+        158
+      ]
+    },
+    "app/utils/pdf_reporter.py": {
+      "executable_stmts": 124,
+      "covered_stmts": 121,
+      "coverage_pct": 97.58,
+      "uncovered_lines": [
+        293,
+        307,
+        314
+      ]
+    }
+  }
+}

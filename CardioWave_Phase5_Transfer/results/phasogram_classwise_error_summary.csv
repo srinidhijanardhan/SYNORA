@@ -1,0 +1,6 @@
+Class,False Negative,False Positive,Total Errors
+MI,7,15,22
+CD,5,15,20
+NORM,5,12,17
+STTC,2,6,8
+HYP,3,3,6

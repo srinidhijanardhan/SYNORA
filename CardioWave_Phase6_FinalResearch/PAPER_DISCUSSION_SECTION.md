@@ -1,0 +1,37 @@
+# Discussion
+
+To avoid conflating empirical outcomes with post-hoc mechanistic speculation, we organize our discussion into **Observations**, evidence-supported **Interpretations**, and unproven **Hypotheses** requiring future validation-only or external investigation.
+
+---
+
+## 1. Main Findings & Integrated Track 1 + Track 2 Story (Observations vs. Interpretations)
+
+### Summary of Core Observations
+- **Modality Ranking:** Across the frozen `71`-record test split, **Phasogram** outperformed both **Scalogram** and unweighted **50:50 Fusion** on continuous `Macro ROC-AUC` (`0.8063` vs. `0.7018` and `0.7648`) and `Macro AP` (`0.5849` vs. `0.4069` and `0.5063`), as well as thresholded exact-match accuracy (`39/71 = 54.93%` vs. `19/71 = 26.76%` and `32/71 = 45.07%`) and total binary errors (`73` vs. `113` and `91`).
+- **Fusion Harm & Trade-Off:** Relative to Phasogram alone, `50:50` Fusion yielded `+18` net errors (`13` records worsened vs. `3` improved), broke `7/39` clean `['NORM']` predictions, and lowered `Macro AP` (`-0.0786`, unadjusted 95% CI `[-0.1579, -0.0092]`). Simultaneously, `50:50` Fusion yielded the lowest point estimates for `Macro Brier` (`0.1187`) and `Macro Log-Loss` (`0.3983`), substantially outperforming Scalogram (`95%` CIs excluding zero) while showing non-significant differences against Phasogram (`-0.0039` Brier, `-0.0377` Log-Loss; CIs crossing zero).
+- **Pooled Calibration:** Scalogram (`0.0524`) and `50:50` Fusion (`0.0546`) had comparable `Pooled 5-Bin ECE` (`diff = +0.0023`, CI `[-0.0362, +0.0318]`), whereas Phasogram showed higher `Pooled ECE` (`0.0805`). Fusion's `-0.0259` `Pooled ECE` reduction vs. Phasogram excluded zero under an unadjusted percentile CI (`[-0.0574, -0.0013]`) but crossed zero under jackknife-BCa (`[-0.0517, +0.0020]`) and 21-test BH-FDR (`p_BH = 0.0840`).
+- **Abnormal & Multi-Label Limits:** Zero exact matches occurred on all `10` multi-label ECGs (`0/10`) and all `27` abnormal (`non-NORM`) ECGs (`0/27`) across every model.
+
+### Interpretations
+1. **Phasogram's Superiority Is Not a Thresholding Artifact:** Because Phasogram outperforms Scalogram across every class in both ROC-AUC and AP (with paired CIs excluding zero on `Macro ROC-AUC` and `Macro AP`) and outperforms `50:50` Fusion on `Macro AP`, its Phase 5 / Track 1 F1 advantage reflects genuine threshold-independent ranking separation rather than an artifact of threshold optimization.
+2. **Equal-Weight Probability Averaging Trades Discrimination for Variance Dampening:** Averaging Phasogram with the weaker, lower-confidence Scalogram model pulls true pathological probabilities downward and broadens false-positive tails on weak classes (`CD`, `MI`), reducing ranking precision (`Macro AP -0.0786`). Conversely, the same averaging acts as a regularizer on high-confidence errors: Phasogram produced sharper extremes on negative `NORM` cases (`Neg_SD = 0.4283`, `NORM Log-Loss = 0.7286`), which Fusion dampened (`0.5471`). Consequently, **`50:50` Fusion is not an overall winner**—it degrades discrete accuracy and `Macro AP` while offering modest proper-scoring stabilization.
+3. **Threshold Mismatch Amplified Continuous Ranking Dilution:** Track 1's `+18` net errors under Fusion resulted from two compounding factors: continuous score dilution plus misaligned validation-selected thresholds (**Figure 4**). On `NORM`, Fusion's frozen cutoff (`τ = 0.610`) exceeded Phasogram's (`τ = 0.504`) and Scalogram's (`τ = 0.322`); averaging pulled `6` clean Phasogram `NORM` predictions below `0.610`. On `CD`, Scalogram's low threshold (`τ = 0.033` below `Neg_Mean = 0.126`) generated `40` FPs, and its `Neg_Mean` (`0.126`) contributed to pushing Fusion scores past Fusion's `τ = 0.141` (`23` FPs).
+4. **Prevalence Distortion Across Evaluation Regimes:** In `PR` space (**Figure 2**), minority pathologies reveal weaknesses masked by ROC-AUC (**Figure 1**): Scalogram's `HYP` `ROC-AUC = 0.6818` reflects `66` true negatives keeping FPR low, whereas its step-wise `AP = 0.1576` is only `+0.087` above random prevalence (`0.070`). Meanwhile, `NORM` accounts for `44/84` (`52.4%`) of all test positive labels, explaining why `Micro ROC-AUC` (`0.807–0.865`) and `Micro AP` (`0.635–0.722`) appear substantially higher than macro-averaged metrics.
+5. **Calibration Vulnerability Under Sparse Samples:** The `5`-bin reliability profiles (**Figure 3**) demonstrate why ECE must be interpreted alongside proper scoring rules (`Brier`, `Log-Loss`) and bin counts on small cohorts: all `71` `HYP` probabilities fell in `[0.0, 0.2]`, and single-sample fluctuations in `NORM (n = 1)` and `STTC (n = 1)` drive apparent visual jaggedness without indicating stable systematic bias.
+
+---
+
+## 2. Explicit Research Hypotheses (Not Proven by Current Data)
+
+The following causal mechanisms explain the observed patterns plausibly but **cannot be proven** from frozen black-box test scores alone:
+
+- **H1 (Validation Overfitting of Thresholds):** Validation-set F1 maximization on `n_val = 70` (containing only `3` `HYP` positives and `11` `CD` positives) may overfit thresholds (`Scalogram CD τ = 0.0333`, `HYP τ = 0.1210`; `Fusion NORM τ = 0.6097`) to isolated validation samples. Verification requires inspecting `(70, 5)` validation-split probabilities, which were not generated in Phase 6.
+- **H2 (Phase vs. Magnitude Sensitivity):** CWT Phasogram phase features may capture QRS/ST-T morphological asymmetry and conduction delays (`STTC` `AUC = 0.938`, `CD`, `MI`) more reliably than magnitude-only CWT Scalograms after lead-wise z-scoring and `224×224` bilinear resizing. Testing this requires architectural or representation ablations during training.
+- **H3 (Correlated Pathology Collapse on Multi-Label ECGs):** With `348` training ECGs, correlated clinical presentations (`CD + MI + STTC`, `LVH + STTC`) and low pathology thresholds may induce models to predict broad pathology clusters (`7/10` multi-label records) rather than isolating individual conditions, leaving `0/27` abnormal records error-free.
+- **H4 (Asymmetric Fusion & Validation Calibration):** Validation-fitted temperature scaling or asymmetric class-specific fusion weights (`w_phaso > 0.5`) could potentially preserve Phasogram's `STTC`/`HYP`/`MI` discrimination while reducing `NORM` Log-Loss (`0.7286`) or retaining exploratory `CD` complementarity (`AP = 0.4408`). No such optimization has been performed.
+
+---
+
+## 3. Non-Clinical Framing & Future Directions
+
+CardioWave AI remains a **strictly retrospective research prototype**, not a clinically validated diagnostic tool; neither Phasogram's ranking scores nor Fusion's Brier/Log-Loss values represent clinical deployment performance. To preserve test-set integrity, **the `71`-record test split must remain completely frozen** and never be used to tune thresholds, weights, or recalibrators. Future research on **separate validation cohorts or external datasets** should: (1) inspect validation probability distributions (`n = 70`) to replace brittle F1-max thresholds with calibrated cost-sensitive rules; (2) evaluate learned or asymmetric fusion and validation-only temperature scaling; (3) scale experiments from this `489`-record subset to the full PTB-XL dataset (~21.8k records) and an independent external multi-center ECG cohort; and (4) incorporate label-correlation modeling or focal/asymmetric multi-label losses to address the `0/10` multi-label exact-match failure.

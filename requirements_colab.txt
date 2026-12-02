@@ -1,0 +1,8 @@
+wfdb
+PyWavelets
+timm
+scipy
+pandas
+tqdm
+scikit-learn
+matplotlib

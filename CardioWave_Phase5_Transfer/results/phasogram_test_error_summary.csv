@@ -1,0 +1,6 @@
+Class,True_Positive,True_Negative,False_Positive,False_Negative
+CD,5,46,15,5
+HYP,2,63,3,3
+MI,5,44,15,7
+NORM,39,15,12,5
+STTC,11,52,6,2

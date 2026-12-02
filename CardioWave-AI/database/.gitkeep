@@ -1,0 +1,1 @@
+# Keep runtime database directory tracked cleanly while SQLite files (*.db*) remain gitignored.

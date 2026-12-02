@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+pywavelets
+wfdb
+tqdm
+torch
+torchvision
+scikit-learn
+opencv-python
+timm

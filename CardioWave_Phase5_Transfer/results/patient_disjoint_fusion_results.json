@@ -1,0 +1,22 @@
+{
+  "method": "fixed_equal_weight_probability_average",
+  "weights": {
+    "scalograms": 0.5,
+    "phasograms": 0.5
+  },
+  "test_records": 71,
+  "macro_roc_auc": 0.7647721836863457,
+  "micro_roc_auc": 0.8523545949745212,
+  "macro_f1_threshold_0.5": 0.2985507246376812,
+  "micro_f1_threshold_0.5": 0.6438356164383562,
+  "macro_precision_threshold_0.5": 0.2869047619047619,
+  "macro_recall_threshold_0.5": 0.31118881118881114,
+  "threshold": 0.5,
+  "classes": [
+    "CD",
+    "HYP",
+    "MI",
+    "NORM",
+    "STTC"
+  ]
+}

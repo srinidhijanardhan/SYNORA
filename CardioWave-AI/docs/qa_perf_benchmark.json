@@ -1,0 +1,22 @@
+{
+  "cuda": {
+    "model_load_ms": 1720.85,
+    "inference_total_runs_ms": [
+      1574.31,
+      831.53,
+      998.93
+    ],
+    "warm_mean_ms": 915.23,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "max_memory_allocated_mb": 134.91
+  },
+  "cpu": {
+    "model_load_ms": 253.29,
+    "inference_total_runs_ms": [
+      985.59,
+      955.19,
+      1016.03
+    ],
+    "warm_mean_ms": 985.61
+  }
+}

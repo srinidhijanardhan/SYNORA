@@ -1,0 +1,122 @@
+[
+    {
+        "Model": "Scalogram",
+        "Class": "CD",
+        "Positive_support": 11,
+        "Threshold": 0.033270206302404404,
+        "Validation_F1": 0.3333333333330339,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Scalogram",
+        "Class": "HYP",
+        "Positive_support": 3,
+        "Threshold": 0.12097547948360443,
+        "Validation_F1": 0.199999999999745,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Scalogram",
+        "Class": "MI",
+        "Positive_support": 11,
+        "Threshold": 0.2327999770641327,
+        "Validation_F1": 0.5263157894731966,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Scalogram",
+        "Class": "NORM",
+        "Positive_support": 45,
+        "Threshold": 0.32221463322639465,
+        "Validation_F1": 0.8124999999995018,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Scalogram",
+        "Class": "STTC",
+        "Positive_support": 10,
+        "Threshold": 0.4111669361591339,
+        "Validation_F1": 0.3999999999995556,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Phasogram",
+        "Class": "CD",
+        "Positive_support": 11,
+        "Threshold": 0.1820039302110672,
+        "Validation_F1": 0.45714285714242614,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Phasogram",
+        "Class": "HYP",
+        "Positive_support": 3,
+        "Threshold": 0.14954687654972076,
+        "Validation_F1": 0.5714285714280817,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Phasogram",
+        "Class": "MI",
+        "Positive_support": 11,
+        "Threshold": 0.2169119417667389,
+        "Validation_F1": 0.45714285714242614,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Phasogram",
+        "Class": "NORM",
+        "Positive_support": 45,
+        "Threshold": 0.5037175416946411,
+        "Validation_F1": 0.9010989010984012,
+        "Status": "Selected"
+    },
+    {
+        "Model": "Phasogram",
+        "Class": "STTC",
+        "Positive_support": 10,
+        "Threshold": 0.5750861763954163,
+        "Validation_F1": 0.8333333333328471,
+        "Status": "Selected"
+    },
+    {
+        "Model": "50:50 Fusion",
+        "Class": "CD",
+        "Positive_support": 11,
+        "Threshold": 0.1413331925868988,
+        "Validation_F1": 0.4285714285710419,
+        "Status": "Selected"
+    },
+    {
+        "Model": "50:50 Fusion",
+        "Class": "HYP",
+        "Positive_support": 3,
+        "Threshold": 0.1363149881362915,
+        "Validation_F1": 0.2857142857137959,
+        "Status": "Selected"
+    },
+    {
+        "Model": "50:50 Fusion",
+        "Class": "MI",
+        "Positive_support": 11,
+        "Threshold": 0.1567244529724121,
+        "Validation_F1": 0.46153846153805655,
+        "Status": "Selected"
+    },
+    {
+        "Model": "50:50 Fusion",
+        "Class": "NORM",
+        "Positive_support": 45,
+        "Threshold": 0.6096771955490112,
+        "Validation_F1": 0.8863636363631366,
+        "Status": "Selected"
+    },
+    {
+        "Model": "50:50 Fusion",
+        "Class": "STTC",
+        "Positive_support": 10,
+        "Threshold": 0.33429086208343506,
+        "Validation_F1": 0.6896551724133413,
+        "Status": "Selected"
+    }
+]

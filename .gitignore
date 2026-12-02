@@ -1,0 +1,148 @@
+# ==============================================================================
+# SYNORA — Public GitHub Repository .gitignore
+# Preserves local research files safely on disk while excluding:
+#   - Secrets, runtime databases, virtual environments, caches & builds
+#   - Unwanted binaries, datasets, wavelets & patient-derived ECG samples
+#   - Model weight checkpoints (distributed separately via Release assets)
+#   - Local IDE tooling state, screenshots & local-path QA logs
+#   - Inherited upstream files with unresolved licensing (kagozi/MultiModal-EC)
+# ==============================================================================
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.secrets
+
+# --- Python, FastAPI & Legacy Ignores ---
+.ecg
+.ecg/
+.ecg/*
+.venv/
+.venv/*
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- React / Vite / Node.js ---
+node_modules/
+CardioWave-AI/frontend/node_modules/
+CardioWave-AI/frontend/dist/
+CardioWave-AI/frontend/tsconfig.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.local
+
+# --- SQLite Runtime State & Exported Reports ---
+CardioWave-AI/database/*.db
+CardioWave-AI/database/*.db-*
+CardioWave-AI/database/*.sqlite*
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+
+# --- Datasets, Archives, Derived Arrays & Patient-Derived Sample CSVs ---
+datasets/
+datasets/*
+/data/
+CardioWave-AI/data/
+CardioWave-AI/frontend/public/PTB_XL_*.csv
+CardioWave_Phase5_Transfer/preprocessing/
+CardioWave_Phase5_Transfer/results/patient_disjoint_record_level_errors.csv
+CardioWave_Phase5_Transfer/results/patient_disjoint_error_overlap.csv
+CardioWave_Phase5_Transfer/results/phasogram_test_error_details_with_ids.csv
+CardioWave_Phase6_Analysis/
+CardioWave_Phase6_Track2/
+CardioWave_Phase6_FinalResearch/FINAL_PHASE6_MASTER_REPORT.md
+CardioWave_Phase6_FinalResearch/CLAIMS_AUDIT.md
+CardioWave_Phase6_FinalResearch/FINAL_INTEGRITY_REPORT.md
+CardioWave_Phase6_FinalResearch/PAPER_LIMITATIONS_AND_CONCLUSION.md
+CardioWave_Phase6_FinalResearch/PAPER_RESULTS_SECTION.md
+CardioWave_Phase6_FinalResearch/RESEARCH_ARTIFACT_INDEX.md
+CardioWave_Phase6_FinalResearch/FIGURE_README.md
+CardioWave_Phase6_FinalResearch/evidence/generate_refined_figures.py
+/docs/
+*.zip
+*.tar.gz
+*.tgz
+*.npy
+*.npz
+*.dat
+*.hea
+
+# --- Model Checkpoints (Distributed Separately Outside Normal Git History) ---
+CardioWave_Phase5_Transfer/models/*.pt
+CardioWave_Phase5_Transfer/models/*.pth
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+
+# --- Unwanted Local Binaries & Cluster Logs ---
+Antigravity IDE.exe
+test_100mb.bin
+*.exe
+*.bin
+*.msi
+*.dmg
+*.sh
+slurm-*.out
+*.out
+*.log
+
+# --- Local IDE State, UI Screenshots & Internal Path-Exposing Docs ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+CardioWave-AI/frontend/.gemini/
+CardioWave-AI/frontend/.impeccable/
+CardioWave-AI/docs/screenshots/
+CardioWave-AI/docs/FINAL_QA_REPORT.md
+CardioWave-AI/docs/PHASE_5_INTEGRATION_REPORT.md
+
+# --- Unresolved Upstream Licensing (kagozi/MultiModal-EC & Dependent Root Scripts) ---
+# Retained locally; excluded from public redistribution until upstream license clarified.
+/models.py
+/generate_cwt.py
+/configs.py
+/benchmark.py
+/train_models.py
+/focal_loss.py
+/load_and_standardize.py
+/tests_ensemble.py
+/estimate_training_cost.py
+/requirements.txt
+/environment.yml
+/extra-resources/
+/checkpoint_validation.py
+/gpu_smoke_test.py
+/colab_pilot.py
+/create_colab_notebook.py
+/Phase_5_Colab_Pilot.ipynb
+/audit_data.py
+/phase3_verification.py
+/prepare_dataset.py
+/qa_verification.py
+/setup_colab.py
